@@ -1,0 +1,23 @@
+name: Build FPS Boost
+on:
+  push:
+    branches: [ principal, main ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar projeto
+        run: unzip -o fps_boost_projeto.zip -d projeto
+      - name: Listar arquivos
+        run: ls -R projeto
+      - name: Empacotar
+        run: |
+          cd projeto
+          zip -r ../FPS_Boost.levipack . || zip -r ../FPS_Boost.zip .
+      - name: Enviar artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: FPS_Boost
+          path: FPS_Boost.*
